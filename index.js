@@ -20,3 +20,13 @@ db.sequelize.sync()
     .catch((err) => {
         console.log(err);
     })
+
+app.post("/Komik", async (requestAnimationFrame, res) => {
+    const data = requ.body;
+    try {
+        const Komik = await db.Komikcreate(data);
+        res.send(Komik);
+    }catch(err) {
+        res.send(err);
+    }
+});
